@@ -1,0 +1,405 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="stylePhys.css">
+        <title>Physics: Ohm's Law</title> 
+        
+        
+        
+        
+    <body> 
+        
+  
+ <nav role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <div class="nav-brand"><a href="https://math1.sciencetriv.com/">Science Learning Hub</a></div>
+
+    <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMobile(this)">
+      <span></span><span></span><span></span>
+    </button>
+
+   <ul class="nav-links" id="nav-links">
+
+  <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/astronomy.php" onclick="toggleDropdown(event, this)">
+      Astronomy <span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Astronomy submenu">
+      <li><a href="https://math1.sciencetriv.com/astrophysics.php" role="menuitem">Astrophysics</a></li>
+      <li><a href="https://math1.sciencetriv.com/stellarLifetime.php" role="menuitem">Stellar Lifetime</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/chemistry.php" onclick="toggleDropdown(event, this)">
+      Chemistry <span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Chemistry submenu">
+      <li><a href="https://math1.sciencetriv.com/idealGasLaw.php" role="menuitem">Ideal Gas Law</a></li>
+      <li><a href="https://math1.sciencetriv.com/stoichiometryIntro.php" role="menuitem">Stoichiometry</a></li>
+    </ul>
+  </li>
+  
+    <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/dataVisualization.php" onclick="toggleDropdown(event, this)">
+      Data Visualization<span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Chemistry submenu">
+      <li><a href="https://math1.sciencetriv.com/scivisualize.php" role="menuitem">Ideal Gas Law</a></li>
+    </ul>
+  </li>
+  
+
+      <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/geography.php" onclick="toggleDropdown(event, this)">
+      Geography <span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Geography submenu">
+      <li><a href="https://math1.sciencetriv.com/hydrology.php" role="menuitem">Hydrology</a></li>
+      <li><a href="https://math1.sciencetriv.com/topoMaps.php" role="menuitem">Topographic Maps</a></li>
+      
+    </ul>
+  </li>
+
+  <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/discreteMathematics.php" onclick="toggleDropdown(event, this)">
+      Mathematics <span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Mathematics submenu">
+      <li><a href="https://math1.sciencetriv.com/permutations.php" role="menuitem">Permutation</a></li>
+      <li><a href="https://math1.sciencetriv.com/dsSets.php" role="menuitem">Sets</a></li>
+      <li><a href="https://math1.sciencetriv.com/truthIntro.php" role="menuitem">Truth Tables</a></li>
+    </ul>
+  </li>
+  
+
+
+  <li class="nav-item">
+    <a href="https://math1.sciencetriv.com/physics.php" onclick="toggleDropdown(event, this)">
+      Physics <span class="chevron" aria-hidden="true"></span>
+    </a>
+    <ul class="dropdown" role="menu" aria-label="Physics submenu">
+      <li><a href="https://math1.sciencetriv.com/ohmsLaw.php" role="menuitem">Ohm's Law</a></li>
+      <li><a href="https://math1.sciencetriv.com/radioFrequency.php" role="menuitem">Radio Frequency</a></li>
+    </ul>
+  </li>
+
+</ul>
+      
+      
+  </div>
+</nav>
+
+
+<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script src="script.js"></script>
+
+<script>
+function toggleMobile(btn) {
+  const links = document.getElementById('nav-links');
+  const isOpen = links.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen);
+}
+
+function toggleDropdown(e, anchor) {
+  if (window.innerWidth > 640) return;
+  e.preventDefault();
+  const item = anchor.closest('.nav-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function toggleAnswer(id) {
+  const answer = document.getElementById(id);
+  answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+
+ 
+
+        
+        <header> <h1>Physics: Ohm's Law</h1> <p>Understanding Voltage, Current, and Resistance</p> </header> 
+        <main> 
+            <section> <h2>What is Ohm's Law?</h2> <p> Ohm's Law describes the relationship between voltage, current, and resistance in an electrical circuit. </p> <p> The law states that the current flowing through a conductor is directly proportional to the voltage applied across it and inversely proportional to its resistance. </p> <p> Ohm's Law is one of the most important principles in electronics, electrical engineering, and physics. </p> </section> 
+
+
+
+            <section> <h2>Units Used in Ohm's Law</h2> 
+              <div class="tableImage">   
+                <table> 
+                    <tr> 
+                      <th>Quantity</th> <th>Symbol</th> <th>Unit</th> </tr> <tr> <td>Voltage</td> <td>\(V\)</td> <td>Volt (V)</td> </tr> <tr> <td>Current</td> <td>\(I\)</td> <td>Ampere (A)</td> </tr> <tr> <td>Resistance</td> <td>\(R\)</td> <td>Ohm (\(\Omega\))</td> </tr> </table>
+
+
+
+<!-- Generator: Adobe Illustrator 27.9.6, SVG Export Plug-In . SVG Version: 9.03 Build 54986)  -->
+<svg class="circuit" version="1.1" id="Layer_2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+     viewBox="0 0 163 165.7" style="enable-background:new 0 0 163 165.7;" xml:space="preserve">
+<style type="text/css">
+    .st0{fill:none;}
+    .st1{fill:#704B22;}
+</style>
+<polygon class="st0" points="74.5,15.7 64.5,15.7 69.5,23.9 "/>
+<polygon class="st0" points="124,15.7 113.9,15.7 119,23.9 "/>
+<polygon class="st0" points="76.9,15.7 86.9,15.7 81.9,7.6 "/>
+<polygon class="st0" points="52.1,15.7 62.1,15.7 57.1,7.6 "/>
+<polygon class="st0" points="99.2,15.7 89.2,15.7 94.2,23.9 "/>
+<polygon class="st0" points="49.8,15.7 39.8,15.7 44.8,23.9 "/>
+<polygon class="st0" points="106.6,7.6 101.6,15.7 111.6,15.7 "/>
+<polygon class="st1" points="44.8,23.9 39.8,15.7 37.4,15.7 44.8,27.7 52.1,15.7 49.8,15.7 "/>
+<polygon class="st1" points="57.1,3.7 49.8,15.7 52.1,15.7 57.1,7.6 62.1,15.7 64.5,15.7 "/>
+<polygon class="st1" points="69.5,23.9 64.5,15.7 62.1,15.7 69.5,27.7 76.9,15.7 74.5,15.7 "/>
+<polygon class="st1" points="119,27.7 126.3,15.7 124,15.7 119,23.9 113.9,15.7 111.6,15.7 "/>
+<polygon class="st1" points="111.6,15.7 113.9,15.7 106.6,3.7 99.2,15.7 101.6,15.7 106.6,7.6 "/>
+<polygon class="st1" points="81.9,3.7 74.5,15.7 76.9,15.7 81.9,7.6 86.9,15.7 89.2,15.7 "/>
+<polygon class="st1" points="94.2,23.9 89.2,15.7 86.9,15.7 94.2,27.7 101.6,15.7 99.2,15.7 "/>
+<rect x="123.9" y="15.7" class="st1" width="33" height="2"/>
+<rect x="5.4" y="15.7" class="st1" width="33" height="2"/>
+<rect x="5.4" y="16" class="st1" width="2" height="135"/>
+<rect x="154.9" y="16" class="st1" width="2" height="136.5"/>
+<rect x="76.9" y="140.1" class="st1" width="2" height="23.1"/>
+<rect x="85.1" y="143.7" class="st1" width="2" height="16"/>
+<rect x="86.5" y="150.6" class="st1" width="69.5" height="2"/>
+<rect x="5.4" y="150.6" class="st1" width="72.7" height="2"/>
+<g>
+    <path class="st1" d="M76.8,41.8V28.9h5.7c1.1,0,2,0.1,2.6,0.3s1.1,0.6,1.4,1.2s0.5,1.2,0.5,1.9c0,0.9-0.3,1.7-0.9,2.3
+        s-1.5,1-2.7,1.2c0.5,0.2,0.8,0.4,1,0.6c0.5,0.5,1,1,1.4,1.7l2.2,3.5H86l-1.7-2.7c-0.5-0.8-0.9-1.4-1.2-1.8s-0.6-0.7-0.9-0.9
+        c-0.3-0.2-0.5-0.3-0.8-0.3c-0.2,0-0.5-0.1-0.9-0.1h-2v5.7H76.8z M78.5,34.6h3.7c0.8,0,1.4-0.1,1.8-0.2s0.8-0.4,1-0.8
+        s0.3-0.7,0.3-1.2c0-0.6-0.2-1.1-0.7-1.5s-1.1-0.6-2.1-0.6h-4.1V34.6z"/>
+</g>
+<g>
+    <path class="st1" d="M81.5,137.5l-5-12.9h1.8l3.3,9.4c0.3,0.8,0.5,1.5,0.7,2.1c0.2-0.7,0.4-1.4,0.7-2.1l3.5-9.4h1.7l-5,12.9H81.5z"
+        />
+</g>
+<g>
+    <path class="st1" d="M14.2,90V77.1h1.7V90H14.2z"/>
+</g>
+</svg>
+              </div>
+
+
+
+
+
+            </section>
+            
+            <section> <h2>The Ohm's Law Formula</h2> <div class="formula-layout"> <div class="formula-text"> <p>The basic formula is:</p> <div class="formula-box"> \[ V = IR \] </div> <p>Where:</p> <ul> <li>\(V\) = Voltage (Volts)</li> <li>\(I\) = Current (Amperes)</li> <li>\(R\) = Resistance (Ohms)</li> </ul> <p>Rearranging the formula gives:</p> <div class="formula-box"> \[ I = \frac{V}{R} \] </div> <div class="formula-box"> \[ R = \frac{V}{I} \] </div> </div>
+
+
+
+           <?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.9.6, SVG Export Plug-In . SVG Version: 9.03 Build 54986)  -->
+<svg class="ohmsWheel" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+     viewBox="0 0 658.3 658.3" style="enable-background:new 0 0 658.3 658.3;" xml:space="preserve">
+<style type="text/css">
+    .st0{fill:#FFFFFF;}
+    .st1{fill:#704B22;}
+    .st2{fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;}
+    .st3{fill:none;stroke:#000000;stroke-width:2;stroke-miterlimit:10;}
+    .st4{fill:#FFFFFF;stroke:#000000;stroke-width:4;stroke-miterlimit:10;}
+    .st5{fill:none;stroke:#000000;stroke-width:4;stroke-miterlimit:10;}
+    .st6{fill:none;}
+    .st7{font-family:'ArialMT';}
+    .st8{font-size:48px;}
+    .st9{font-size:24px;}
+    .st10{display:none;}
+    .st11{display:inline;fill:none;stroke:#000000;stroke-miterlimit:10;}
+</style>
+<g id="Layer_1">
+    <g id="XMLID_00000134210502242585502920000005909712997977445526_">
+        <g>
+            <path class="st0" d="M648,328.9C648,328.9,648,328.9,648,328.9l-315.7-1.1L605.1,169l0.1,0C632.4,216,648,270.6,648,328.9z"/>
+            <polygon class="st0" points="648,329 332.3,330.1 605.1,489 331.1,332.1 488,606.1 329.1,333.2 328,648.9 326.9,333.2 168,606.1 
+                324.9,332.1 50.9,489 323.8,330.1 8,329 323.8,327.8 51.4,169.2 324.9,325.8 168,51.8 326.9,324.7 328,9 329.1,324.7 488,51.8 
+                331.1,325.8 605.1,169 332.3,327.8           "/>
+            <path class="st1" d="M332.3,330.1L648,329c0,58.3-15.6,112.9-42.9,160L332.3,330.1z"/>
+            <path class="st1" d="M605.2,168.9L605.2,168.9L331.1,325.8L488,51.8l0.1-0.1C536.6,79.8,577.1,120.3,605.2,168.9z"/>
+            <path class="st0" d="M331.1,332.1l274,156.9C577,537.5,536.6,578,488,606.1L331.1,332.1z"/>
+            <path class="st0" d="M488.1,51.7l-0.1,0.1L329.1,324.7L328,9V8.9C386.3,8.9,441,24.5,488.1,51.7z"/>
+            <path class="st1" d="M329.1,333.2L488,606.1c-47.1,27.2-101.7,42.8-160,42.8L329.1,333.2z"/>
+            <path class="st1" d="M328,8.9L328,8.9l-1.1,315.8L168,51.8l-0.1-0.1C214.3,24.7,268.5,8.9,328,8.9z"/>
+            <path class="st0" d="M326.9,333.2l1.1,315.7c-58.3,0-112.9-15.6-160-42.8L326.9,333.2z"/>
+            <path class="st0" d="M168,51.8l156.9,274L51.4,169.2C79.1,121.2,119.1,80.3,168,51.8L168,51.8z"/>
+            <path class="st1" d="M324.9,332.1L168,606.1C119.5,578,79,537.5,50.9,489L324.9,332.1z"/>
+            <path class="st1" d="M323.8,327.8L8,329c0,0,0-0.1,0-0.1c0-56.6,15.5-111.6,43.3-159.6L323.8,327.8z"/>
+            <path class="st0" d="M323.8,330.1L50.9,489C23.6,441.9,8,387.2,8,329L323.8,330.1z"/>
+        </g>
+        <g>
+            <path class="st2" d="M605.2,168.9c27.2,47.1,42.8,101.7,42.8,160c0,0,0,0.1,0,0.1c0,58.3-15.6,112.9-42.9,160
+                C577,537.5,536.6,578,488,606.1c-47.1,27.2-101.7,42.8-160,42.8s-112.9-15.6-160-42.8C119.5,578,79,537.5,50.9,489
+                C23.6,441.9,8,387.2,8,329c0,0,0-0.1,0-0.1c0-56.6,15.5-111.6,43.3-159.6c27.8-48,67.7-89,116.6-117.5
+                C214.3,24.7,268.5,8.9,328,8.9c58.3,0,113,15.6,160.1,42.8C536.6,79.8,577.1,120.3,605.2,168.9z"/>
+            <polyline class="st3" points="50.9,169 51.4,169.2 324.9,325.8 168,51.8 326.9,324.7 328,9 329.1,324.7 488,51.8 331.1,325.8 
+                605.1,169 332.3,327.8 648,329 332.3,330.1 605.1,489 331.1,332.1 488,606.1           "/>
+            <polyline class="st3" points="168,606.1 324.9,332.1 50.9,489 323.8,330.1 8,329 323.8,327.8 51.4,169.2           "/>
+            <polyline class="st3" points="328,649 328,648.9 326.9,333.2 168,606.1 168,606.1             "/>
+            <polyline class="st3" points="488,606.1 488,606.1 329.1,333.2 328,648.9             "/>
+        </g>
+    </g>
+    <g>
+        <circle class="st4" cx="328" cy="328.9" r="120"/>
+    </g>
+    <line class="st5" x1="328" y1="208.9" x2="328" y2="448.9"/>
+    <line class="st5" x1="208" y1="328.9" x2="448" y2="329.7"/>
+    <rect x="266.7" y="260.2" class="st6" width="34" height="37"/>
+    <text transform="matrix(1 0 0 1 266.651 294.5753)" class="st7 st8">P</text>
+    <rect x="42.3" y="248.9" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 42.3491 283.2428)" class="st0 st7 st8">I</text>
+    <text transform="matrix(0.583 0 0 0.583 55.6851 267.2584)" class="st0 st7 st8">2</text>
+    <text transform="matrix(1 0 0 1 71.2486 283.2428)" class="st0 st7 st8"> x R</text>
+    <rect x="104.6" y="134.9" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 104.6461 169.2433)" class="st7 st8">V x I</text>
+    <rect x="196.7" y="63.5" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 196.6801 97.8745)" class="st0 st7 st8">V</text>
+    <text transform="matrix(0.583 0 0 0.583 228.6801 81.8902)" class="st0 st7 st8">2</text>
+    <text transform="matrix(1 0 0 1 244.6801 97.8745)" class="st0 st7 st8"> / </text>
+    <text transform="matrix(1 0 0 1 283.6801 97.8745)" class="st0 st7 st8">R</text>
+    <rect x="365" y="260.2" class="st6" width="61.3" height="44.7"/>
+    <text transform="matrix(1 0 0 1 364.984 294.5758)" class="st7 st8">I</text>
+    <rect x="263.8" y="365.9" class="st6" width="36.3" height="34.9"/>
+    <text transform="matrix(1 0 0 1 263.8426 400.3053)" class="st7 st8">R</text>
+    <rect x="357.6" y="367.3" class="st6" width="34.7" height="34.9"/>
+    <text transform="matrix(1 0 0 1 357.6496 401.6538)" class="st7 st8">V</text>
+    <rect x="44" y="376.9" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 44.0006 411.2413)" class="st7 st8">P / I</text>
+    <text transform="matrix(0.583 0 0 0.583 129.36 395.257)" class="st7 st8">2</text>
+    <rect x="96.8" y="487" class="st6" width="100.2" height="39.8"/>
+    <text transform="matrix(1 0 0 1 96.7982 521.39)" class="st0 st7 st8">V x I</text>
+    <rect x="204.2" y="560.8" class="st6" width="118.6" height="37.1"/>
+    <text transform="matrix(1 0 0 1 204.1843 595.1954)" class="st7 st8">V</text>
+    <text transform="matrix(0.583 0 0 0.583 236.1999 579.2111)" class="st7 st8">2</text>
+    <text transform="matrix(1 0 0 1 251.7634 595.1954)" class="st7 st8"> / </text>
+    <rect x="345.2" y="63.5" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 345.2026 97.8742)" class="st7 st8">V / R</text>
+    <rect x="452.7" y="136.2" class="st6" width="106.7" height="67.3"/>
+    <text transform="matrix(1 0 0 1 452.7234 170.5194)" class="st0 st7 st8">P / V</text>
+    <rect x="506.1" y="254.9" class="st6" width="108.2" height="67.3"/>
+    <text transform="matrix(1 0 0 1 506.0939 289.2428)" class="st7 st8">P / R</text>
+    <rect x="522.8" y="370.2" class="st6" width="88" height="39.7"/>
+    <text transform="matrix(1 0 0 1 522.7855 404.5991)" class="st0 st7 st8">P / I</text>
+    <rect x="452.7" y="480.5" class="st6" width="147.3" height="67.3"/>
+    <text transform="matrix(1 0 0 1 452.6676 514.9098)" class="st7 st8">P x R</text>
+    <rect x="345.1" y="560.5" class="st6" width="102.8" height="38.9"/>
+    <text transform="matrix(1 0 0 1 345.131 594.8254)" class="st0 st7 st8">I x R</text>
+    <polyline class="st5" points="433,490.9 448,517.5 452.7,476.2 565,476.2     "/>
+    <polyline class="st5" points="540.9,248.9 506.3,248.9 501.6,290.2 486.6,263.5   "/>
+    <rect x="338.6" y="302.2" class="st6" width="96" height="20"/>
+    <text transform="matrix(1 0 0 1 338.6154 319.3922)"><tspan x="0" y="0" class="st7 st9">A</tspan><tspan x="16" y="0" class="st7 st9">m</tspan><tspan x="36" y="0" class="st7 st9">pe</tspan><tspan x="62" y="0" class="st7 st9">r</tspan><tspan x="70" y="0" class="st7 st9">e</tspan><tspan x="83" y="0" class="st7 st9">s</tspan></text>
+    <rect x="233.6" y="302.2" class="st6" width="63.3" height="22"/>
+    <text transform="matrix(1 0 0 1 233.5901 319.3922)"><tspan x="0" y="0" class="st7 st9">W</tspan><tspan x="23" y="0" class="st7 st9">a</tspan><tspan x="36" y="0" class="st7 st9">tt</tspan><tspan x="50" y="0" class="st7 st9">s</tspan></text>
+    <rect x="233.4" y="336.3" class="st6" width="63.7" height="17.5"/>
+    <text transform="matrix(1 0 0 1 233.4191 353.5011)"><tspan x="0" y="0" class="st7 st9">O</tspan><tspan x="19" y="0" class="st7 st9">h</tspan><tspan x="32" y="0" class="st7 st9">m</tspan></text>
+    <rect x="360.1" y="336.3" class="st6" width="53" height="17.4"/>
+    <text transform="matrix(1 0 0 1 360.1177 353.5133)"><tspan x="0" y="0" class="st7 st9">V</tspan><tspan x="16" y="0" class="st7 st9">o</tspan><tspan x="29" y="0" class="st7 st9">l</tspan><tspan x="34" y="0" class="st7 st9">t</tspan><tspan x="41" y="0" class="st7 st9">s</tspan></text>
+</g>
+<g id="Layer_2" class="st10">
+    <circle class="st11" cx="328" cy="328.9" r="291.5"/>
+</g>
+</svg>
+
+
+</section> 
+            
+          
+            
+            <section> <h2>Worked Examples</h2> <h3>Example 1: Finding Voltage</h3> <p> A circuit has a current of 2 A and a resistance of 5 Ω. Find the voltage. </p> <p> \[ V = IR \] </p> <p> \[ V=(2)(5)=10V \] </p> <p><strong>Answer:</strong> 10 V</p> <h3>Example 2: Finding Current</h3> <p> A resistor has a voltage of 24 V and a resistance of 8 Ω. Find the current. </p> <p> \[ I=\frac{V}{R} =\frac{24}{8} =3A \] </p> <p><strong>Answer:</strong> 3 A</p> <h3>Example 3: Finding Resistance</h3> <p> A circuit has a voltage of 18 V and a current of 3 A. Find the resistance. </p> <p> \[ R=\frac{V}{I} =\frac{18}{3} =6\Omega \] </p> <p><strong>Answer:</strong> 6 Ω</p> </section> 
+            
+            <section> <h2>Relationship Between Variables</h2> <table> <tr> <th>Variable Increased</th> <th>Effect</th> </tr> <tr> <td>Voltage</td> <td>Current increases if resistance remains constant.</td> </tr> <tr> <td>Resistance</td> <td>Current decreases if voltage remains constant.</td> </tr> <tr> <td>Current</td> <td>Voltage increases if resistance remains constant.</td> </tr> </table> </section> <section> <h2>Ohm's Law Triangle</h2> <p> Many students remember Ohm's Law using the formula triangle: </p> <div class="formula-box"> Voltage (V) on top<br><br> Current (I) &nbsp;&nbsp;&nbsp; Resistance (R) </div> <p> Cover the variable you need to find and use the remaining relationship. </p> </section>
+            
+            
+<section> <h2>Practice Problems</h2> 
+
+<div class="problem"> 
+       <strong>Problem 1:</strong><br> Find the voltage when current is 4 A and resistance is 3 Ω. <br><br> 
+       
+       
+       <details>
+                 <summary>Show Answer</summary>
+                 <p>  \(V=(4)(3)=12V\)  </p>
+        </details>
+              
+</div>
+             
+
+<div class="problem">
+      <strong>Problem 2:</strong><br> Find the current when voltage is 20 V and resistance is 5 Ω. <br><br>
+             
+             
+              <details>
+                 <summary>Show Answer</summary>
+                 <p> \(I=\frac{20}{5}=4A\)   </p>
+              </details>
+</div>               
+             
+             
+        
+    
+<div class="problem">
+        <strong>Problem 3:</strong><br>
+        Find the resistance when voltage is 30 V and current is 6 A.
+        <br><br>
+
+        <details>
+          <summary>Show Answer</summary>
+          <p>\(R=\frac{30}{6}=5\Omega\)</p>
+        </details>
+</div>               
+                 
+        
+             
+<div class="problem">
+        <strong>Problem 4:</strong><br>
+         A circuit has 12 V across a 2 Ω resistor. Find the current.
+        <br><br>
+
+        <details>
+          <summary>Show Answer</summary>
+          <p>\(I=\frac{12}{2}=6A\)</p>
+        </details>
+</div>   
+        
+             
+             
+             
+             
+             
+                 
+    <div class="problem">
+        <strong>Problem 5:</strong><br>
+        A current of 0.5 A flows through an 18 Ω resistor. Find the voltage. 
+        <br><br>
+
+        <details>
+          <summary>Show Answer</summary>
+          <p> 9 volts.</p>
+        </details>
+    </div>
+             
+             
+             
+             
+                 
+             
+             
+             
+             
+             
+             
+             <h2>Challenge Problems</h2> <ol> <li>A 9 V battery powers a 3 Ω resistor. Find the current.</li> <li>A circuit draws 2.5 A from a 15 V source. Find the resistance.</li> <li>A resistor of 12 Ω carries 0.75 A. Find the voltage.</li> <li>What happens to current if resistance doubles while voltage remains constant?</li> <li>Explain why Ohm's Law is useful when designing electrical circuits.</li> </ol> 
+            </section> 
+        </main> 
+        
+        
+        <footer> <p>Physics • Ohm's Law • Voltage, Current and Resistance</p> </footer> 
+        
+        <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+        <script src="script.js"></script>
+        
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script> 
+        
+        </body> 
+        </html>
